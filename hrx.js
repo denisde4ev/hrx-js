@@ -25,7 +25,7 @@ if ($1 === '--help') {
 
 //
 
-var _o. = { // o = opts = options 
+var _o = { // o = opts = options 
 	action: void 0, // one of 'x' // todo: ctx 
 	verbose: false,
 	file: void 0,
@@ -37,9 +37,11 @@ var _o. = { // o = opts = options
 
 // arg parsing:
 
-argParsingLoop:  while ($1[0] === '-') {
+argParsingLoop:
+while ($1[0] === '-') {
 	argParsingLoop_main: {
-		argParsingLoop_longArgs_main:  if ($1[1] === '-') {
+		argParsingLoop_longArgs_main:
+		if ($1[1] === '-') {
 			if ($1 === '--tostdout') { // todo: what does `tar -[cx] -f - --tostdout` or other arg combinations do
 				_o.tostdout = true;
 				args.splice(0,1); [$1, $2, $3] = args; // shift 1
@@ -184,6 +186,7 @@ if (o.action === 'x' || o.action === 't') {
 			//beginComment(line) { clp = this.comment; },
 			parseComment(line) {
 				-- if verbose; then echo $line;
+				
 			},
 			parseBeginFile(line, file) {
 				if (o.extractFiles) {
