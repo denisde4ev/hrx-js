@@ -63,87 +63,25 @@ class Getopts {
 	constructor(optstring, args = process.argv.slice(2)) {
 		/** @type {string} */
 		this.optstring = optstring;
-
 		/** @type {string[]} */
-		this.argsString = args;
-
-		this._arg = null;
-
-
-		/** @private */
+		this.args      = args;
 		/** @type {number} */
-		this._subind = 1;
-
-
-		// exposed results:
-
-		/** @type {number} */
-		this.optind = 0;
-
+		this.optind    = 0;
 		/** @type {string|void} */
-		this.optarg = void 0;
+		this.optarg    = void 0;
+		/** @type {number} */
+		this._subind   = 1;
 	}
 
-	// note: we start iterating form current, and at the end call next `for (let c = _getCurrentArg(); c ; c = _getNextArg(); )`
-
-	/* returns string or undefined if we are after end, NOTE: no check if at end, leave it to native undefined */
-	_getNextArg() {
-		this.optind++;
-		this._subind = void 0;
-		//this._subind = 1;
-		if (!this._isNotEnded) {
-			this._arg = null;
-			//this._subind = NaN;
-			return null;
-		}
-		let arg = this.argsString[this.optind];
-		this._arg = arg;
-		return arg;
-	}
-
-
-	_isNotEnded() {
-		// check if all good
-		return this.optind < this.args.length;
-	}
-
-	// arg string
-	// returns boolean
-	static _isOption(arg) {
-		return arg[0] === '-' && 2 <= arg.length;
-	}
-
-
-	_getNextChar() {
-		return this._arg[this._subind];
-	}
-	_getCurrentChar() {
-		return this._char
-	}
-
-
-	// getNextChar:
 	/**
 	 * Get next option: returns option char, ':' for missing argument, '?' for unknown option, or null for end of options
 	 * @returns {string|null}
 	 */
-	*[Symbol.iterator]() {
-
-
-		while (true) {
-			this.argsString[this.optind];
-			;arg[0] === '-' && 2 <= arg.length;
-
-			this.optind++;
-		}
-
-
-		for (let arg = ; arg ;arg = this._getNextArg()) {
-			if (!this.constructor._isOption(arg)) return null;
-			if (arg === '--') { this.optind++; return null; }
-
-			;
-		}
+	next() {
+		if (this.args.length <= this.optind) return null;
+		let arg = this.args[this.optind];
+		if (!arg || arg[0] !== '-' || arg.length < 2) return null;
+		if (arg === '--') { this.optind++; return null; }
 
 		let char = arg[this._subind];
 		let p = this.optstring.indexOf(char);
